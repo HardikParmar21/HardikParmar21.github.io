@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardik Parmar — Sales & Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --orange: #ff5c00;
+    --orange-dim: #cc4900;
+    --gray: #888;
+    --card: #141414;
+    --border: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+  a:hover ~ .cursor, button:hover ~ .cursor { transform: translate(-50%,-50%) scale(2); }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,92,0,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--orange);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--gray);
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: #000;
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: var(--orange-dim); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px; bottom: 80px;
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    display: block;
+  }
+  .stat-num span { color: var(--orange); }
+  .stat-label { font-size: 12px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ticker */
+  .ticker {
+    background: var(--orange);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    animation: scroll 20s linear infinite;
+    gap: 0;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 32px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ticker-sep { color: rgba(0,0,0,0.4); }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 60px;
+    line-height: 1.1;
+  }
+
+  /* About */
+  .about { border-top: 1px solid var(--border); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p strong { color: var(--white); font-weight: 500; }
+  .about-list { list-style: none; }
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--gray);
+  }
+  .about-list li:last-child { border-bottom: none; }
+  .about-list .icon { color: var(--orange); font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+  .about-list strong { color: var(--white); display: block; font-weight: 500; font-size: 15px; }
+
+  /* Experience */
+  .experience { background: var(--card); border-top: 1px solid var(--border); }
+  .exp-grid { display: flex; flex-direction: column; gap: 2px; }
+  .exp-item {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 24px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+  .exp-item:hover { border-color: var(--orange); }
+  .exp-date { font-size: 13px; color: var(--gray); font-weight: 300; padding-top: 4px; }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .exp-company { color: var(--orange); font-size: 14px; margin-bottom: 12px; font-weight: 500; }
+  .exp-desc { color: var(--gray); font-size: 14px; line-height: 1.7; font-weight: 300; }
+  .exp-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 120px;
+    text-align: right;
+  }
+  .metric {
+    background: rgba(255,92,0,0.08);
+    border: 1px solid rgba(255,92,0,0.2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* Certifications */
+  .certs { border-top: 1px solid var(--border); }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .cert-card:hover::before { transform: scaleX(1); }
+  .cert-card:hover { border-color: rgba(255,92,0,0.4); transform: translateY(-4px); }
+  .cert-issuer { font-size: 12px; color: var(--orange); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .cert-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .cert-date { font-size: 12px; color: var(--gray); }
+
+  /* Services */
+  .services { background: var(--card); border-top: 1px solid var(--border); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .service-item {
+    background: var(--black);
+    padding: 36px;
+    transition: background 0.2s;
+  }
+  .service-item:hover { background: #111; }
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(255,92,0,0.15);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .service-desc { color: var(--gray); font-size: 14px; line-height: 1.7; font-weight: 300; }
+
+  /* Contact */
+  .contact { border-top: 1px solid var(--border); text-align: center; }
+  .contact .section-title { margin-bottom: 16px; }
+  .contact-sub { color: var(--gray); font-size: 18px; margin-bottom: 48px; max-width: 480px; margin-left: auto; margin-right: auto; font-weight: 300; }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--orange); color: var(--orange); }
+  .contact-email {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 36px);
+    font-weight: 800;
+    color: var(--orange);
+    text-decoration: none;
+    letter-spacing: -1px;
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 4px;
+    transition: opacity 0.2s;
+  }
+  .contact-email:hover { opacity: 0.7; }
+
+  /* Footer */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+  }
+  footer p { color: var(--gray); font-size: 13px; }
+  footer span { color: var(--orange); }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 100px; }
+    .hero-stats { position: static; margin-top: 48px; flex-wrap: wrap; gap: 24px; }
+    .stat-item { text-align: left; }
+    section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-metrics { flex-direction: row; text-align: left; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="follower"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">H<span>.</span>Parmar</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Credentials</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div>
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Available for new roles — Starting immediately
+    </div>
+    <h1>Hardik<em>Parmar.</em></h1>
+    <p class="hero-sub">Founder-turned-sales professional who built a business from scratch at 20. Now helping startups close deals, build pipelines, and grow revenue.</p>
+    <div class="hero-cta">
+      <a href="mailto:work.hardikparmar21@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-secondary">View My Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">50<span>+</span></span>
+      <span class="stat-label">Accounts Closed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">10<span>+</span></span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3<span>yrs</span></span>
+      <span class="stat-label">Sales Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Sales & BD <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">B2B Closing <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">McKinsey Certified <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Power BI <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Remote Ready <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Pre-Sales <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Growth Strategy <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Data Analytics <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Client Engagement <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Sales & BD <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">B2B Closing <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">McKinsey Certified <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Power BI <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Remote Ready <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Pre-Sales <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Growth Strategy <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Data Analytics <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Client Engagement <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">I don't just advise.<br>I execute.</h2>
+      <div class="about-text">
+        <p>At 20, I founded <strong>Hardik Enterprise</strong> — a B2B and retail sales business with zero funding, zero team, and zero playbook. I sold directly to farmers, handled every objection, and built a pipeline of 50+ accounts entirely on my own.</p>
+        <p>The market taught me what no classroom could: how to listen, adapt, and close. Since then, I've stacked credentials from <strong>McKinsey, Red Bull, Bloomberg, HP Enterprise, and Quantium</strong> to back up that real-world foundation.</p>
+        <p>I'm a BCA graduate from Medi-Caps University, Indore. Exams done May 2026. Looking for SDR, BDR, Growth, or Analyst roles at fast-moving startups.</p>
+      </div>
+    </div>
+    <ul class="about-list">
+      <li>
+        <span class="icon">◆</span>
+        <div>
+          <strong>Sales & Business Development</strong>
+          B2B closing, cold outreach, objection handling, pipeline building
+        </div>
+      </li>
+      <li>
+        <span class="icon">◆</span>
+        <div>
+          <strong>Data Analytics</strong>
+          Power BI, Tableau, Advanced Excel, Python, SQL
+        </div>
+      </li>
+      <li>
+        <span class="icon">◆</span>
+        <div>
+          <strong>Pre-Sales & Client Engagement</strong>
+          Discovery calls, solution pitching, proposals
+        </div>
+      </li>
+      <li>
+        <span class="icon">◆</span>
+        <div>
+          <strong>Growth Strategy</strong>
+          Market research, competitor analysis, GTM planning
+        </div>
+      </li>
+      <li>
+        <span class="icon">◆</span>
+        <div>
+          <strong>Structured Thinking</strong>
+          McKinsey Forward certified problem-solving framework
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've built<br>& what I've shipped.</h2>
+  <div class="exp-grid">
+
+    <div class="exp-item">
+      <div class="exp-date">2022 — Present</div>
+      <div>
+        <div class="exp-role">Founder & Sales Manager</div>
+        <div class="exp-company">Hardik Enterprise</div>
+        <p class="exp-desc">Founded and independently operated a B2B/B2C agricultural supply business. Managed wholesale and retail sales to farmer accounts with zero external support. Handled full sales cycle: prospecting, pitching, objection handling, closing, and retention. Built and executed field marketing, referral programs, and direct outreach strategies.</p>
+      </div>
+      <div class="exp-metrics">
+        <div class="metric">50+ Accounts</div>
+        <div class="metric">Solo Op</div>
+        <div class="metric">₹ Revenue</div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2024 — Present</div>
+      <div>
+        <div class="exp-role">Lead Developer & Product Strategist</div>
+        <div class="exp-company">RapidReach (E-Commerce)</div>
+        <p class="exp-desc">Designed and deployed full-stack e-commerce platform. Reduced cart abandonment through hypothesis-driven UX iterations. Improved transaction throughput via root-cause analysis of architecture bottlenecks. Managed cross-functional stakeholders to align product with business goals.</p>
+      </div>
+      <div class="exp-metrics">
+        <div class="metric">-25% Churn</div>
+        <div class="metric">+40% Speed</div>
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">10 certifications.<br>Real companies.</h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-issuer">McKinsey & Company</div>
+      <div class="cert-name">Forward Program</div>
+      <div class="cert-date">May 2026 · Structured Thinking & Strategy</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Red Bull × Forage</div>
+      <div class="cert-name">On-Premise Sales Simulation</div>
+      <div class="cert-date">May 2026 · Account Analysis & Objection Handling</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">HP Enterprise × Forage</div>
+      <div class="cert-name">Presales Job Simulation</div>
+      <div class="cert-date">May 2026 · Solution Assessment & Proposals</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Bloomberg × Forage</div>
+      <div class="cert-name">Client Engagement Simulation</div>
+      <div class="cert-date">May 2026 · Client Needs & Problem Solving</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Quantium × Forage</div>
+      <div class="cert-name">Data Analytics Simulation</div>
+      <div class="cert-date">May 2026 · Customer Analytics & Uplift Testing</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Great Learning Academy</div>
+      <div class="cert-name">Data Visualization — Tableau</div>
+      <div class="cert-date">2024 · Dashboard Design</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Geekster</div>
+      <div class="cert-name">Python Programming</div>
+      <div class="cert-date">2024 · Core Python Skills</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">LinkedIn Learning</div>
+      <div class="cert-name">Career Skills in Data Analytics</div>
+      <div class="cert-date">2024 · Analytics Fundamentals</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title">Services built on<br>real experience.</h2>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">Sales & BD</div>
+      <p class="service-desc">End-to-end sales execution. Cold outreach, lead conversion, objection handling, and closing. Built and ran my own B2B operation from zero to 50+ accounts.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">Pre-Sales & Client Engagement</div>
+      <p class="service-desc">Discovery calls, solution pitching, and proposal building that converts prospects into paying customers.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">Growth Strategy</div>
+      <p class="service-desc">Identifying the fastest levers for early-stage businesses — outbound, referrals, partnerships, and market expansion planning.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">Data Analytics</div>
+      <p class="service-desc">Power BI, Tableau, and Excel dashboards that turn raw data into decisions. Built for founders who want insight, not spreadsheets.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-name">Market Research</div>
+      <p class="service-desc">Competitor mapping, market sizing, and gap analysis delivered in a format you can act on immediately.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-name">Business Strategy</div>
+      <p class="service-desc">McKinsey-certified structured thinking. Breaking down complex problems, finding root causes, and building clear action plans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Let's Talk</div>
+  <h2 class="section-title">Ready to start<br>immediately.</h2>
+  <p class="contact-sub">Looking for SDR, BDR, Growth, or Analyst roles at fast-moving startups. Remote worldwide.</p>
+  <div class="contact-links">
+    <a href="mailto:work.hardikparmar21@gmail.com" class="contact-link">✉ Email</a>
+    <a href="https://linkedin.com/in/hardik-santosh-parmar" class="contact-link" target="_blank">in LinkedIn</a>
+    <a href="tel:+918966845607" class="contact-link">📞 +91 8966845607</a>
+  </div>
+  <a href="mailto:work.hardikparmar21@gmail.com" class="contact-email">work.hardikparmar21@gmail.com</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Hardik Parmar</span>. Built to get hired.</p>
+  <p>Indore, India · Available Worldwide · <span>Remote Ready</span></p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('follower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .cert-card, .service-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.2s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
